@@ -20,7 +20,7 @@ class AppBlockerService : Service() {
 
     private val handler = Handler(Looper.getMainLooper())
     private val checkIntervalMs = 2000L
-    private var lastLockedAppPkg: String? = null
+    private var lastLockedAtMs: Long = 0L
 
     private val monitorRunnable = object : Runnable {
         override fun run() {
@@ -99,7 +99,7 @@ class AppBlockerService : Service() {
         }
 
         if (currentPkg == null || currentPkg == packageName) {
-            lastLockedAppPkg = null
+            lastLockedAtMs = 0L
             return
         }
 
@@ -114,8 +114,9 @@ class AppBlockerService : Service() {
         if (isRuleActive && maxMins > 0) {
             val effectiveLimit = maxMins + extMins
             if (actualMins >= effectiveLimit) {
-                if (lastLockedAppPkg != currentPkg) {
-                    lastLockedAppPkg = currentPkg
+                val now = System.currentTimeMillis()
+                if (now - lastLockedAtMs > 3000L) {
+                    lastLockedAtMs = now
                     val lockIntent = Intent(this, AppLockActivity::class.java).apply {
                         putExtra("package_name", currentPkg)
                         putExtra("app_name", currentPkg.substringAfterLast("."))

@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
@@ -12,48 +13,63 @@ import type { AnalyticsSummary } from '../types/wellbeing';
 export function AnalyticsScreen() {
   const { colors, isDark } = useTheme();
   const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    mobileApi
-      .getAnalyticsSummary('7d')
-      .then(setAnalytics)
-      .catch(() => {});
+  const loadAnalytics = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      const data = await mobileApi.getAnalyticsSummary('7d');
+      setAnalytics(data);
+    } catch {
+      // Keep last loaded analytics
+    } finally {
+      setRefreshing(false);
+    }
   }, []);
 
-  const weeklyData = [
-    { day: 'M', mins: 140, isOver: false },
-    { day: 'T', mins: 130, isOver: false },
-    { day: 'W', mins: 210, isOver: true },
-    { day: 'T', mins: 145, isOver: false },
-    { day: 'F', mins: 195, isOver: false },
-    { day: 'S', mins: 125, isOver: false },
-    { day: 'S', mins: 175, isOver: false },
-  ];
+  useEffect(() => {
+    void loadAnalytics();
+  }, [loadAnalytics]);
 
-  const unlockData = [
-    { day: 'M', val: 38 },
-    { day: 'T', val: 33 },
-    { day: 'W', val: 44 },
-    { day: 'T', val: 30 },
-    { day: 'F', val: 28 },
-    { day: 'S', val: 23 },
-    { day: 'S', val: 28 },
-  ];
+  const dailyLimit = analytics?.summary_stats.daily_limit_mins ?? 180;
+  const trend = analytics?.daily_trend ?? [];
 
-  const avgMins = analytics?.summary_stats.avg_daily_minutes || 154;
+  const getDayLetter = (isoDate: string) => {
+    const d = new Date(`${isoDate}T00:00:00`);
+    return ['S', 'M', 'T', 'W', 'T', 'F', 'S'][d.getDay()] || '?';
+  };
+
+  const weeklyData = trend.map((point) => ({
+    day: getDayLetter(point.date),
+    mins: Math.round(point.total_minutes),
+    isOver: point.total_minutes > (point.limit_minutes || dailyLimit),
+  }));
+
+  const unlockData = trend.map((point) => ({
+    day: getDayLetter(point.date),
+    val: point.unlock_count,
+  }));
+
+  const maxWeeklyMins = Math.max(dailyLimit, ...weeklyData.map((d) => d.mins), 1);
+  const maxUnlocks = Math.max(...unlockData.map((d) => d.val), 1);
+  const avgMins = Math.round(analytics?.summary_stats.avg_daily_minutes ?? 0);
+  const avgUnlocks = Math.round(analytics?.summary_stats.avg_daily_unlocks ?? 0);
 
   return (
     <ScrollView
       style={[styles.screen, { backgroundColor: colors.bg }]}
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={() => void loadAnalytics()} tintColor={colors.primaryTeal} />
+      }
     >
       {/* Weekly Screen Time Bar Chart Card */}
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <View style={styles.cardHeaderBetween}>
           <View>
             <Text style={[styles.cardTitle, { color: colors.textPrimary }]}>Weekly Screen Time</Text>
-            <Text style={[styles.cardSubTitle, { color: colors.textSecondary }]}>Actual vs. 180m daily target</Text>
+            <Text style={[styles.cardSubTitle, { color: colors.textSecondary }]}>Actual vs. {dailyLimit}m daily target</Text>
           </View>
           <View style={styles.avgPill}>
             <Text style={[styles.avgPillText, { color: colors.primaryTeal }]}>Avg {avgMins}m</Text>
@@ -63,12 +79,10 @@ export function AnalyticsScreen() {
         {/* Bar Chart Grid */}
         <View style={styles.chartContainer}>
           {weeklyData.map((item, idx) => {
-            const heightPct = Math.min(100, Math.max(20, (item.mins / 220) * 100));
+            const heightPct = Math.min(100, Math.max(item.mins > 0 ? 12 : 4, (item.mins / maxWeeklyMins) * 100));
             const barColor = item.isOver
               ? colors.accentCoral
-              : item.day === 'F'
-              ? colors.accentOrange
-              : item.day === 'S' && idx === 6
+              : idx === weeklyData.length - 1
               ? colors.primaryViolet
               : colors.primaryTeal;
 
@@ -98,7 +112,7 @@ export function AnalyticsScreen() {
             <View style={[styles.legendDot, { backgroundColor: colors.accentCoral }]} />
             <Text style={[styles.legendText, { color: colors.textPrimary }]}>Over Limit</Text>
           </View>
-          <Text style={[styles.legendTargetText, { color: colors.textSecondary }]}>Target: 180m</Text>
+          <Text style={[styles.legendTargetText, { color: colors.textSecondary }]}>Target: {dailyLimit}m</Text>
         </View>
       </View>
 
@@ -107,19 +121,19 @@ export function AnalyticsScreen() {
         <View style={styles.cardHeaderBetween}>
           <View>
             <Text style={[styles.cardTitle, { color: colors.textPrimary }]}>Daily Unlock Trend</Text>
-            <Text style={[styles.cardSubTitle, { color: colors.textSecondary }]}>Down 18% from last week</Text>
+            <Text style={[styles.cardSubTitle, { color: colors.textSecondary }]}>Last 7 days device pickups</Text>
           </View>
-          <Text style={[styles.avgPillText, { color: colors.primaryViolet }]}>31 / day</Text>
+          <Text style={[styles.avgPillText, { color: colors.primaryViolet }]}>{avgUnlocks} / day</Text>
         </View>
 
         {/* Unlock Bar Chart */}
         <View style={styles.chartContainer}>
           {unlockData.map((item, idx) => {
-            const heightPct = Math.min(100, Math.max(25, (item.val / 50) * 100));
-            const barColor = idx === 2
-              ? colors.primaryViolet
-              : idx === 6
+            const heightPct = Math.min(100, Math.max(item.val > 0 ? 12 : 4, (item.val / maxUnlocks) * 100));
+            const barColor = idx === unlockData.length - 1
               ? colors.primaryTeal
+              : item.val >= avgUnlocks && item.val > 0
+              ? colors.primaryViolet
               : isDark ? 'rgba(99,102,241,0.2)' : '#EEEEFF';
 
             return (

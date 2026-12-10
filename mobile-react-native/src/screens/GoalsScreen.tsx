@@ -106,10 +106,29 @@ export function GoalsScreen() {
     void loadData();
   }, []);
 
+  const resolvePackageName = (customInput: string, fallbackPkg: string): string => {
+    const clean = customInput.trim().toLowerCase();
+    if (!clean) return fallbackPkg;
+    if (clean.includes('.')) return clean;
+    const known: Record<string, string> = {
+      instagram: 'com.instagram.android',
+      snapchat: 'com.snapchat.android',
+      whatsapp: 'com.whatsapp',
+      facebook: 'com.facebook.katana',
+      youtube: 'com.google.android.youtube',
+      tiktok: 'com.zhiliaoapp.musically',
+      chrome: 'com.android.chrome',
+      roblox: 'com.roblox.client',
+      minecraft: 'com.mojang.minecraftpe',
+      pubg: 'com.tencent.ig',
+    };
+    return known[clean] || fallbackPkg;
+  };
+
   const handleCreateRule = async () => {
     const mins = Math.max(1, Number(targetMins) || 10);
     const appName = customAppName.trim() || selectedApp.name;
-    const pkgName = selectedApp.pkg;
+    const pkgName = resolvePackageName(customAppName, selectedApp.pkg);
 
     const newRuleObj = {
       id: Date.now(),

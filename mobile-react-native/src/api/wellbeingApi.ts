@@ -106,13 +106,15 @@ export const mobileApi = {
     username: string,
     email: string,
     password: string,
-    daily_limit_mins = 180
+    daily_limit_mins = 180,
+    first_name = ''
   ): Promise<AuthTokens> {
     const { data } = await mobileHttp.post('/auth/register/', {
       username,
       email,
       password,
       daily_limit_mins,
+      first_name,
     });
     const tokens: AuthTokens = {
       access: data.access,

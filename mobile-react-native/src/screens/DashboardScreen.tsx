@@ -45,6 +45,7 @@ export function DashboardScreen({ refreshTrigger = 0 }: { refreshTrigger?: numbe
   const [syncNote, setSyncNote] = useState<string | null>(null);
   const [dailyLimitMins, setDailyLimitMins] = useState(180);
   const [extensions, setExtensions] = useState<Record<string, number>>({});
+  const [ruleLimitsMap, setRuleLimitsMap] = useState<Record<string, number>>({});
   const [deviceUnlocks, setDeviceUnlocks] = useState<number | null>(null);
   const [batteryStats, setBatteryStats] = useState<{
     battery_pct: number;
@@ -70,13 +71,27 @@ export function DashboardScreen({ refreshTrigger = 0 }: { refreshTrigger?: numbe
     setHasPermission(granted);
 
     const today = getTodayIso();
-    const [all, pending, ts, exts, storedLimit] = await Promise.all([
+    const [all, pending, ts, exts, storedLimit, rawLocalRules] = await Promise.all([
       getAllQueuedRecords(),
       getUnsyncedRecords(),
       getLastSyncTimestamp(),
       getGrantedExtensions(),
       AsyncStorage.getItem('@mindbalance/daily_limit_mins'),
+      AsyncStorage.getItem('@mindbalance/local_rules'),
     ]);
+    const nextRuleMap: Record<string, number> = {};
+    if (rawLocalRules) {
+      try {
+        for (const r of JSON.parse(rawLocalRules)) {
+          if (r.package_name && r.enforcement === 'block' && r.max_minutes > 0) {
+            nextRuleMap[r.package_name] = r.max_minutes;
+          }
+        }
+      } catch {
+        // Ignore
+      }
+    }
+    setRuleLimitsMap(nextRuleMap);
     if (storedLimit && Number(storedLimit) > 0) {
       setDailyLimitMins(Number(storedLimit));
     }
@@ -364,8 +379,9 @@ export function DashboardScreen({ refreshTrigger = 0 }: { refreshTrigger?: numbe
           const mins = Math.round(item.duration_seconds / 60);
           const brand = getAppBrand(item.package_name, item.app_name);
           const extra = extensions[item.package_name] || 0;
-          const effectiveLimit = 10 + extra;
-          const isLocked = mins >= effectiveLimit;
+          const configuredLimit = ruleLimitsMap[item.package_name];
+          const effectiveLimit = configuredLimit ? configuredLimit + extra : 0;
+          const isLocked = configuredLimit ? mins >= effectiveLimit : false;
 
           return (
             <TouchableOpacity

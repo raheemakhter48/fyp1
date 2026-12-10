@@ -17,29 +17,54 @@ interface LoginScreenProps {
 export function LoginScreen({ onSuccess }: LoginScreenProps) {
   const { colors, isDark, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<'signin' | 'signup'>('signin');
-  const [username, setUsername] = useState('maya.chen@university.edu');
-  const [password, setPassword] = useState('••••••••••••');
+  const [fullName, setFullName] = useState('');
+  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [screenGoal, setScreenGoal] = useState('3h 00m');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const goalToMins = (g: string) => (g.startsWith('2h') ? 120 : g.startsWith('4h') ? 240 : 180);
+
   const handleSubmit = async () => {
     setError(null);
+    if (!username.trim() || !password) {
+      setError('Please enter username and password.');
+      return;
+    }
+    if (activeTab === 'signup' && !email.trim()) {
+      setError('Please enter a valid email address.');
+      return;
+    }
     setLoading(true);
     try {
-      const cleanUser = username.trim().split('@')[0] || 'student';
       const auth = activeTab === 'signup'
-        ? await mobileApi.register(cleanUser, username.trim(), password)
-        : await mobileApi.login(cleanUser, password);
+        ? await mobileApi.register(
+            username.trim(),
+            email.trim(),
+            password,
+            goalToMins(screenGoal),
+            fullName.trim() || username.trim()
+          )
+        : await mobileApi.login(username.trim(), password);
       onSuccess(auth);
     } catch (err: any) {
-      // Fallback for demo
-      try {
-        const demoAuth = await mobileApi.login('student_demo', 'DemoPass123!');
-        onSuccess(demoAuth);
-      } catch {
-        setError('Cannot reach server (http://137.23.40.141/api).');
+      const data = err?.response?.data;
+      let msg = 'Cannot reach server (http://137.23.40.141/api).';
+      if (typeof data?.detail === 'string') {
+        msg = data.detail;
+      } else if (data && typeof data === 'object') {
+        const parts = Object.entries(data).map(([k, v]) =>
+          Array.isArray(v) ? `${k}: ${v.join(' ')}` : `${k}: ${String(v)}`
+        );
+        if (parts.length > 0) {
+          msg = parts.join(' | ');
+        }
+      } else if (err?.response) {
+        msg = 'Authentication failed. Check your credentials.';
       }
+      setError(msg);
     } finally {
       setLoading(false);
     }
@@ -105,14 +130,50 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
           </View>
         ) : null}
 
-        {/* Student Email Input */}
+        {activeTab === 'signup' ? (
+          <>
+            <View style={styles.inputGroup}>
+              <Text style={[styles.inputLabel, { color: colors.textPrimary }]}>Full Name</Text>
+              <View style={[styles.inputBoxRow, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
+                <Text style={styles.inputIcon}>👤</Text>
+                <TextInput
+                  style={[styles.inputField, { color: colors.textPrimary }]}
+                  placeholder="e.g. Ali Khan"
+                  placeholderTextColor={colors.textSecondary}
+                  value={fullName}
+                  onChangeText={setFullName}
+                />
+              </View>
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={[styles.inputLabel, { color: colors.textPrimary }]}>Email</Text>
+              <View style={[styles.inputBoxRow, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
+                <Text style={styles.inputIcon}>✉️</Text>
+                <TextInput
+                  style={[styles.inputField, { color: colors.textPrimary }]}
+                  placeholder="ali@example.com"
+                  placeholderTextColor={colors.textSecondary}
+                  value={email}
+                  onChangeText={setEmail}
+                  autoCapitalize="none"
+                  keyboardType="email-address"
+                />
+              </View>
+            </View>
+          </>
+        ) : null}
+
+        {/* Username / Email Input */}
         <View style={styles.inputGroup}>
-          <Text style={[styles.inputLabel, { color: colors.textPrimary }]}>Student Email</Text>
+          <Text style={[styles.inputLabel, { color: colors.textPrimary }]}>
+            {activeTab === 'signup' ? 'Username' : 'Username or Email'}
+          </Text>
           <View style={[styles.inputBoxRow, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
-            <Text style={styles.inputIcon}>✉️</Text>
+            <Text style={styles.inputIcon}>🆔</Text>
             <TextInput
               style={[styles.inputField, { color: colors.textPrimary }]}
-              placeholder="maya.chen@university.edu"
+              placeholder={activeTab === 'signup' ? 'e.g. ali_khan' : 'Username or Email'}
               placeholderTextColor={colors.textSecondary}
               value={username}
               onChangeText={setUsername}
@@ -128,7 +189,7 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
             <Text style={styles.inputIcon}>🔒</Text>
             <TextInput
               style={[styles.inputField, { color: colors.textPrimary }]}
-              placeholder="••••••••••••"
+              placeholder="Min 8 characters"
               placeholderTextColor={colors.textSecondary}
               secureTextEntry
               value={password}

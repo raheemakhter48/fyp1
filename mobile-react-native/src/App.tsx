@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -85,6 +86,10 @@ function MainContent() {
   }
 
   const handleLogout = async () => {
+    await AsyncStorage.multiRemove([
+      '@mindbalance/daily_limit_mins',
+      '@mindbalance/usage_queue',
+    ]);
     await saveStoredAuth(null);
     setAuth(null);
   };
