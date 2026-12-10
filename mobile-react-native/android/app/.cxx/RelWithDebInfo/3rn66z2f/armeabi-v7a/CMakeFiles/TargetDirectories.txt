@@ -1,0 +1,12 @@
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/CMakeFiles/appmodules.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/CMakeFiles/rebuild_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/rnasyncstorage_autolinked_build/CMakeFiles/edit_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/rnasyncstorage_autolinked_build/CMakeFiles/rebuild_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/RNCNetInfoSpec_autolinked_build/CMakeFiles/react_codegen_RNCNetInfoSpec.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/RNCNetInfoSpec_autolinked_build/CMakeFiles/edit_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/RNCNetInfoSpec_autolinked_build/CMakeFiles/rebuild_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/safeareacontext_autolinked_build/CMakeFiles/edit_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/armeabi-v7a/safeareacontext_autolinked_build/CMakeFiles/rebuild_cache.dir

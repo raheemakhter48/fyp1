@@ -1,0 +1,33 @@
+# ninja log v5
+15	87	0	D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/arm64-v8a/CMakeFiles/cmake.verify_globs	94fbfea7ff28034d
+16	15641	8185107837993716	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/EventEmitters.cpp.o	700337ca75f05136
+14	18173	8185107863882773	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/ShadowNodes.cpp.o	68bc869421ee4e7d
+9	18395	8185107866738699	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/ComponentDescriptors.cpp.o	a86f5fa7d1d1dfa6
+12	19205	8185107874187302	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/Props.cpp.o	ac7cdf9b7e69ca0
+6	21968	8185107902390488	CMakeFiles/appmodules.dir/OnLoad.cpp.o	e3b4df8a40f03fe4
+18396	31209	8185107994862771	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/States.cpp.o	4a2daaf06d7d501b
+15653	34226	8185108025081051	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/rnasyncstorage-generated.cpp.o	139e76e2753a8792
+18175	36209	8185108044415988	rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir/react/renderer/components/rnasyncstorage/rnasyncstorageJSI-generated.cpp.o	cd759991307daa7e
+4	36602	8185108047811601	CMakeFiles/appmodules.dir/D_/applications/fyp_1/mobile-react-native/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	70c4cd33b1593f73
+19209	38017	8185108062840881	RNCNetInfoSpec_autolinked_build/CMakeFiles/react_codegen_RNCNetInfoSpec.dir/RNCNetInfoSpec-generated.cpp.o	edf15eabbd2bfe4d
+21968	38343	8185108065948610	RNCNetInfoSpec_autolinked_build/CMakeFiles/react_codegen_RNCNetInfoSpec.dir/react/renderer/components/RNCNetInfoSpec/ComponentDescriptors.cpp.o	700340300f0382f1
+31210	42260	8185108104857902	RNCNetInfoSpec_autolinked_build/CMakeFiles/react_codegen_RNCNetInfoSpec.dir/react/renderer/components/RNCNetInfoSpec/EventEmitters.cpp.o	cc29ea7606a43c1
+38018	47069	8185108153112362	RNCNetInfoSpec_autolinked_build/CMakeFiles/react_codegen_RNCNetInfoSpec.dir/react/renderer/components/RNCNetInfoSpec/States.cpp.o	7f4f0ef1f076f6f3
+34226	47985	8185108162150883	RNCNetInfoSpec_autolinked_build/CMakeFiles/react_codegen_RNCNetInfoSpec.dir/react/renderer/components/RNCNetInfoSpec/Props.cpp.o	e91c5edb896a359f
+36603	48736	8185108169770680	RNCNetInfoSpec_autolinked_build/CMakeFiles/react_codegen_RNCNetInfoSpec.dir/react/renderer/components/RNCNetInfoSpec/ShadowNodes.cpp.o	34de19759538b4e2
+38344	48773	8185108170030542	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/93d6e955ec7b3421adfaa9083fb67d82/safeareacontext/EventEmitters.cpp.o	c9c18ce0d608d150
+36210	49792	8185108180549059	RNCNetInfoSpec_autolinked_build/CMakeFiles/react_codegen_RNCNetInfoSpec.dir/react/renderer/components/RNCNetInfoSpec/RNCNetInfoSpecJSI-generated.cpp.o	b9309134f9321399
+48736	58511	8185108267244777	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/438bbcba7a307281ff909de40388ac63/components/safeareacontext/States.cpp.o	2655571e0954042e
+42261	60940	8185108290748191	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/438bbcba7a307281ff909de40388ac63/components/safeareacontext/Props.cpp.o	dfca76be7cdb126a
+47985	62175	8185108304121816	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/758ff2a8eea50f5634a8f645f1e7ea32/safeareacontextJSI-generated.cpp.o	44802104c887fa24
+47070	63102	8185108313525923	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/438bbcba7a307281ff909de40388ac63/components/safeareacontext/ShadowNodes.cpp.o	a70d127841871b52
+48774	63585	8185108318715760	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/70f19c966e5b00053cbc0232d9dbb78d/codegen/jni/safeareacontext-generated.cpp.o	1825dee891678ac0
+49792	71080	8185108393525030	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/93d6e955ec7b3421adfaa9083fb67d82/safeareacontext/ComponentDescriptors.cpp.o	533c88572ff86e44
+58512	72517	8185108407988524	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/418b7c5caf0965a5245abe0a07d8459d/safeareacontext/RNCSafeAreaViewState.cpp.o	46357fd48282613c
+60941	76610	8185108448955284	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/d4c07dcd51e2c3e4ce9205878e48fdc0/RNCSafeAreaViewShadowNode.cpp.o	8a9d98f02a5cbb25
+76611	76800	8185108450989080	D:/applications/fyp 1/mobile-react-native/android/app/build/intermediates/cxx/RelWithDebInfo/3rn66z2f/obj/arm64-v8a/libreact_codegen_safeareacontext.so	9bc21e0369f9c2e9
+76800	76925	8185108452242805	D:/applications/fyp 1/mobile-react-native/android/app/build/intermediates/cxx/RelWithDebInfo/3rn66z2f/obj/arm64-v8a/libappmodules.so	298a9621e2b384ce
+85	147	0	D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/arm64-v8a/CMakeFiles/cmake.verify_globs	94fbfea7ff28034d
+6	87	0	D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/arm64-v8a/CMakeFiles/cmake.verify_globs	94fbfea7ff28034d
+5	64	0	D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/arm64-v8a/CMakeFiles/cmake.verify_globs	94fbfea7ff28034d
+43	400	0	D:/applications/fyp 1/mobile-react-native/android/app/.cxx/RelWithDebInfo/3rn66z2f/arm64-v8a/CMakeFiles/cmake.verify_globs	94fbfea7ff28034d

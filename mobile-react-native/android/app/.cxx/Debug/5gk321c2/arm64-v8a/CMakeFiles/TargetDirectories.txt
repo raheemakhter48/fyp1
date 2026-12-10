@@ -1,0 +1,12 @@
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/CMakeFiles/appmodules.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/CMakeFiles/edit_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/CMakeFiles/rebuild_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/rnasyncstorage_autolinked_build/CMakeFiles/react_codegen_rnasyncstorage.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/rnasyncstorage_autolinked_build/CMakeFiles/edit_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/rnasyncstorage_autolinked_build/CMakeFiles/rebuild_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/RNCNetInfoSpec_autolinked_build/CMakeFiles/react_codegen_RNCNetInfoSpec.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/RNCNetInfoSpec_autolinked_build/CMakeFiles/edit_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/RNCNetInfoSpec_autolinked_build/CMakeFiles/rebuild_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/safeareacontext_autolinked_build/CMakeFiles/edit_cache.dir
+D:/applications/fyp 1/mobile-react-native/android/app/.cxx/Debug/5gk321c2/arm64-v8a/safeareacontext_autolinked_build/CMakeFiles/rebuild_cache.dir
